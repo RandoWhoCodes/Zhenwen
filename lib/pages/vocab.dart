@@ -3,6 +3,7 @@
 import 'package:flutter/material.dart';
 import 'editDeckPage.dart';
 import 'searchResults.dart';
+import 'practiceVocab.dart';
 
 // ---------------- MAIN WIDGET ----------------
 
@@ -231,7 +232,14 @@ class _VocabState extends State<Vocab> {
                         right: 10,
                         child: InkWell(
                           onTap: () {
-
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => PracticeVocab(
+                                  deckName: decks["My Dictionary"]["name"],
+                                )
+                              )
+                            );
                           },
                           child: Text("Practice")
                         )
@@ -321,7 +329,14 @@ class _VocabState extends State<Vocab> {
                                       right: 10,
                                       child: InkWell(
                                         onTap: () {
-
+                                          Navigator.push(
+                                            context,
+                                            MaterialPageRoute(
+                                              builder: (context) => PracticeVocab(
+                                                deckName: deckNames[index + 1]
+                                              )
+                                            )
+                                          );
                                         },
                                         child: Text("Practice")
                                       )

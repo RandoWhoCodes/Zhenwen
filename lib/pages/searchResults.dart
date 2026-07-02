@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'editDeckPage.dart';
+import 'practiceVocab.dart';
 
 class SearchResults extends StatefulWidget {
   final String searchInput;
@@ -32,7 +33,9 @@ class _SearchResultsState extends State<SearchResults> {
         children: [
           searchData(widget.searchInput)["length"] == 0
             ?
-              Text("No results matched your search. Try checking your spelling.")
+              Center(
+                child: Text("No results matched your search. Try checking your spelling.")
+              )
             :
               Expanded(
                 child: ListView.builder(
@@ -88,7 +91,7 @@ class _SearchResultsState extends State<SearchResults> {
                                           children: [
                                             Text(searchData(widget.searchInput)["decks"][index]),
                                             Text(widget.decks[searchData(widget.searchInput)["decks"][index]]["description"])
-                                          ],
+                                          ], /// THERE IS SOME SORT OF ERROR HERE (index should be less than 1: 1)
                                         )
                                       ),
                                     ),
@@ -98,7 +101,14 @@ class _SearchResultsState extends State<SearchResults> {
                                       right: 10,
                                       child: InkWell(
                                         onTap: () {
-
+                                          Navigator.push(
+                                            context,
+                                            MaterialPageRoute(
+                                              builder: (context) => PracticeVocab(
+                                                deckName: searchData(widget.searchInput)["decks"][index]
+                                              )
+                                            )
+                                          );
                                         },
                                         child: Text("Practice")
                                       )
@@ -154,7 +164,7 @@ class _SearchResultsState extends State<SearchResults> {
                                             child: Column(
                                               crossAxisAlignment: CrossAxisAlignment.start,
                                               children: [
-                                                Text('"' + widget.searchInput.toString() + '"' + ' was found in deck "My Dictionary"')
+                                                Text('"${widget.searchInput.toString()}" was found in deck "My Dictionary"')
                                               ],
                                             )
                                           ),
@@ -210,7 +220,7 @@ class _SearchResultsState extends State<SearchResults> {
                                             child: Column(
                                               crossAxisAlignment: CrossAxisAlignment.start,
                                               children: [
-                                                Text('"' + widget.searchInput.toString() + '"' + ' was found in deck ' + '"' + searchData(widget.searchInput)["vocab"][index - (searchData(widget.searchInput)["decks"].length) - 1][0].toString() + '"')
+                                                Text('"${widget.searchInput.toString()}" was found in deck "${searchData(widget.searchInput)["vocab"][index - (searchData(widget.searchInput)["decks"].length) - 1][0].toString()}"')
                                               ],
                                             )
                                           ),
@@ -251,10 +261,8 @@ class _SearchResultsState extends State<SearchResults> {
       }
     }
 
-    // FIX THIS FIX THIS FIX THIS FIX THIS FIX THIS FIX THIS FIX THIS FIX THIS FIX THIS FIX THIS FIX THIS FIX THIS FIX THIS FIX THIS FIX THIS
-    // Then add comments after
     var isSearchFound = false;
-    for(var i = 0; i < widget.myDictionary.length; i++) {
+    for(var i = 0; i < widget.myDictionary["vocab"].length; i++) {
       if(widget.myDictionary["vocab"][i].contains(searchInput)) {
         isSearchFound = true;
 
@@ -278,6 +286,8 @@ class _SearchResultsState extends State<SearchResults> {
         }
       }
     }
+
+    print(results);
 
     return results;
   }
