@@ -4,6 +4,8 @@ A tool to help you learn Chinese.
 
 This is a Stardance Hack Club project!
 
+USE DEMO HERE: https://github.com/RandoWhoCodes/Zenwen_Demo
+
 ---
 
 ### Features (so far)
