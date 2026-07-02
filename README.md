@@ -2,6 +2,8 @@
 
 A tool to help you learn Chinese.
 
+This is a Stardance Hack Club project!
+
 ---
 
 ### Features (so far)
