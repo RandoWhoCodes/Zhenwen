@@ -34,3 +34,5 @@ Zenwen was built using Flutter and is fully written in dart. Everything runs cli
 ### Credits
 
 Zenwen was fully built by me, but huge thanks to all the *many* articles online that I used to learn Flutter along the way.
+
+AI use: I used AI to help debug things when I was really new to the project. Coming into this, I knew 0 Flutter. My goal is to use AI as little as possible while also staying aware of efficiency. For this reason, I use AI when I don't know of any solutions and Google and YouTube aren't being efficiently helpful.
