@@ -38,7 +38,9 @@ To run it locally, simply download the lib folder and add/copy them to a blank F
 To run it, simply hit run without debugging or make a new build. Works on web and Android, and should also work on ios.
 
 ---
+
 <img width="1918" height="866" alt="Screenshot 2026-07-02 204837" src="https://github.com/user-attachments/assets/cd6e4de9-171b-485f-9055-4d387e96357d" />
+
 ---
 
 ### Credits
