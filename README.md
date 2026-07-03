@@ -33,7 +33,7 @@ Zenwen was built using Flutter and is fully written in dart. Everything runs cli
 
 ### How to run it locally
 
-To run it locally, simply download the lib folder and add/copy them to your Flutter project. If you add them, you will end up with a duplicate main.dart file, so you will need to swap out the code in the default one for that of the new one.
+To run it locally, simply download the lib folder and add/copy them to a blank Flutter project. If you add them, you will end up with a duplicate main.dart file, so you will need to swap out the code in the default one for that of the new one.
 
 To run it, simply hit run without debugging or make a new build. Works on web and Android, and should also work on ios.
 
